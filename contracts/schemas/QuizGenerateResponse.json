@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "StudentQuestion": {
+      "description": "What the UI receives: no reference answer, rubric or hints.",
+      "properties": {
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "topic": {
+          "enum": [
+            "sorting",
+            "graph_traversal",
+            "gradient_descent"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "subtopic": {
+          "title": "Subtopic",
+          "type": "string"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "title": "Difficulty",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "mcq",
+            "short_answer",
+            "explain",
+            "trace_steps"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "options": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Options"
+        }
+      },
+      "required": [
+        "question_id",
+        "topic",
+        "subtopic",
+        "difficulty",
+        "type",
+        "prompt"
+      ],
+      "title": "StudentQuestion",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/StudentQuestion"
+      },
+      "title": "Questions",
+      "type": "array"
+    },
+    "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "questions",
+    "trace_id"
+  ],
+  "title": "QuizGenerateResponse",
+  "type": "object"
+}

@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "Criterion": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "points": {
+          "minimum": 0,
+          "title": "Points",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "points"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "Rubric": {
+      "properties": {
+        "max_score": {
+          "default": 10,
+          "minimum": 1,
+          "title": "Max Score",
+          "type": "integer"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Criteria",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criteria"
+      ],
+      "title": "Rubric",
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "doc": {
+          "title": "Doc",
+          "type": "string"
+        },
+        "page": {
+          "title": "Page",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "doc",
+        "page"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "topic": {
+      "enum": [
+        "sorting",
+        "graph_traversal",
+        "gradient_descent"
+      ],
+      "title": "Topic",
+      "type": "string"
+    },
+    "subtopic": {
+      "title": "Subtopic",
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "mcq",
+        "short_answer",
+        "explain",
+        "trace_steps"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "prompt": {
+      "title": "Prompt",
+      "type": "string"
+    },
+    "options": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Options"
+    },
+    "reference_answer": {
+      "title": "Reference Answer",
+      "type": "string"
+    },
+    "rubric": {
+      "$ref": "#/$defs/Rubric"
+    },
+    "misconception_hints": {
+      "default": [],
+      "items": {
+        "enum": [
+          "wrong_pass_count",
+          "confuses_best_worst_case",
+          "swaps_vs_comparisons",
+          "confuses_merge_and_quick",
+          "queue_stack_mixup",
+          "wrong_visit_order",
+          "assumes_dfs_shortest_path",
+          "ignores_visited_set",
+          "wrong_lr_effect",
+          "wrong_gradient_direction",
+          "momentum_misunderstood",
+          "sgd_vs_batch_confused",
+          "other"
+        ],
+        "type": "string"
+      },
+      "title": "Misconception Hints",
+      "type": "array"
+    },
+    "source_refs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "title": "Source Refs",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question_id",
+    "topic",
+    "subtopic",
+    "difficulty",
+    "type",
+    "prompt",
+    "reference_answer",
+    "rubric"
+  ],
+  "title": "Question",
+  "type": "object"
+}

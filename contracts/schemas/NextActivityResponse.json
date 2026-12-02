@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "Activity": {
+      "properties": {
+        "type": {
+          "enum": [
+            "explain",
+            "practice",
+            "review"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "topic": {
+          "enum": [
+            "sorting",
+            "graph_traversal",
+            "gradient_descent"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "title": "Difficulty",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "topic",
+        "difficulty"
+      ],
+      "title": "Activity",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "activity": {
+      "$ref": "#/$defs/Activity"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "activity",
+    "reason",
+    "trace_id"
+  ],
+  "title": "NextActivityResponse",
+  "type": "object"
+}
