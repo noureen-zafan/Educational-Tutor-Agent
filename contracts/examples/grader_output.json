@@ -1,0 +1,15 @@
+{
+  "question_id": "q_sort_0012",
+  "student_id": "s_001",
+  "score": 6,
+  "max_score": 10,
+  "is_correct": false,
+  "criteria_results": [
+    { "id": "c1", "points_awarded": 6, "max_points": 6, "comment": "Final array is correct." },
+    { "id": "c2", "points_awarded": 0, "max_points": 4, "comment": "No steps shown." }
+  ],
+  "feedback": "Your final array is right. Next time show each pass so we can check your reasoning.",
+  "misconception_tags": [],
+  "trace_id": "t_abc127",
+  "schema_version": "1.0"
+}

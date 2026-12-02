@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "CriterionResult": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "points_awarded": {
+          "minimum": 0,
+          "title": "Points Awarded",
+          "type": "integer"
+        },
+        "max_points": {
+          "minimum": 0,
+          "title": "Max Points",
+          "type": "integer"
+        },
+        "comment": {
+          "title": "Comment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "points_awarded",
+        "max_points",
+        "comment"
+      ],
+      "title": "CriterionResult",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "student_id": {
+      "title": "Student Id",
+      "type": "string"
+    },
+    "score": {
+      "minimum": 0,
+      "title": "Score",
+      "type": "integer"
+    },
+    "max_score": {
+      "minimum": 1,
+      "title": "Max Score",
+      "type": "integer"
+    },
+    "is_correct": {
+      "title": "Is Correct",
+      "type": "boolean"
+    },
+    "criteria_results": {
+      "items": {
+        "$ref": "#/$defs/CriterionResult"
+      },
+      "title": "Criteria Results",
+      "type": "array"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "type": "string"
+    },
+    "misconception_tags": {
+      "default": [],
+      "items": {
+        "enum": [
+          "wrong_pass_count",
+          "confuses_best_worst_case",
+          "swaps_vs_comparisons",
+          "confuses_merge_and_quick",
+          "queue_stack_mixup",
+          "wrong_visit_order",
+          "assumes_dfs_shortest_path",
+          "ignores_visited_set",
+          "wrong_lr_effect",
+          "wrong_gradient_direction",
+          "momentum_misunderstood",
+          "sgd_vs_batch_confused",
+          "other"
+        ],
+        "type": "string"
+      },
+      "title": "Misconception Tags",
+      "type": "array"
+    },
+    "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question_id",
+    "student_id",
+    "score",
+    "max_score",
+    "is_correct",
+    "criteria_results",
+    "feedback",
+    "trace_id"
+  ],
+  "title": "GraderOutput",
+  "type": "object"
+}

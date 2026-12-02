@@ -1,0 +1,9 @@
+{
+  "student_id": "s_001",
+  "topics": [
+    { "topic": "sorting", "mastery": 0.62, "attempts": 8 },
+    { "topic": "graph_traversal", "mastery": 0.35, "attempts": 4 }
+  ],
+  "top_misconceptions": [{ "tag": "wrong_pass_count", "count": 3 }],
+  "trace_id": "t_abc125"
+}

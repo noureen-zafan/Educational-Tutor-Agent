@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "SourceRef": {
+      "properties": {
+        "doc": {
+          "title": "Doc",
+          "type": "string"
+        },
+        "page": {
+          "title": "Page",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "doc",
+        "page"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "answer": {
+      "title": "Answer",
+      "type": "string"
+    },
+    "sources": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "trace_id": {
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "answer",
+    "trace_id"
+  ],
+  "title": "AskResponse",
+  "type": "object"
+}

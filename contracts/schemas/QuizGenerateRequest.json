@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "student_id": {
+      "title": "Student Id",
+      "type": "string"
+    },
+    "topic": {
+      "enum": [
+        "sorting",
+        "graph_traversal",
+        "gradient_descent"
+      ],
+      "title": "Topic",
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "count": {
+      "default": 3,
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "student_id",
+    "topic",
+    "difficulty"
+  ],
+  "title": "QuizGenerateRequest",
+  "type": "object"
+}

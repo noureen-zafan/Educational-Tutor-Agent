@@ -1,0 +1,20 @@
+{
+  "question_id": "q_sort_0012",
+  "topic": "sorting",
+  "subtopic": "bubble_sort",
+  "difficulty": "medium",
+  "type": "short_answer",
+  "prompt": "Show the array [5, 1, 4, 2] after the second pass of bubble sort.",
+  "options": null,
+  "reference_answer": "[1, 2, 4, 5]",
+  "rubric": {
+    "max_score": 10,
+    "criteria": [
+      { "id": "c1", "description": "Correct final array", "points": 6 },
+      { "id": "c2", "description": "Shows or explains the pass-by-pass swaps", "points": 4 }
+    ]
+  },
+  "misconception_hints": ["wrong_pass_count", "swaps_vs_comparisons"],
+  "source_refs": [{ "doc": "lecture3.pdf", "page": 7 }],
+  "schema_version": "1.0"
+}

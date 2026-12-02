@@ -1,0 +1,35 @@
+{
+  "properties": {
+    "student_id": {
+      "title": "Student Id",
+      "type": "string"
+    },
+    "topic": {
+      "anyOf": [
+        {
+          "enum": [
+            "sorting",
+            "graph_traversal",
+            "gradient_descent"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Topic"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "message"
+  ],
+  "title": "AskRequest",
+  "type": "object"
+}

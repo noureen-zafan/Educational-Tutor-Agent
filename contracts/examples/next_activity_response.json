@@ -1,0 +1,5 @@
+{
+  "activity": { "type": "practice", "topic": "graph_traversal", "difficulty": "easy" },
+  "reason": "Low mastery and repeated queue/stack mix-ups",
+  "trace_id": "t_abc126"
+}

@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "student_id": {
+      "title": "Student Id",
+      "type": "string"
+    },
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "answer": {
+      "title": "Answer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "question_id",
+    "answer"
+  ],
+  "title": "QuizSubmitRequest",
+  "type": "object"
+}

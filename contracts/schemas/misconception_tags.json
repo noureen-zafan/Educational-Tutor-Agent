@@ -1,0 +1,23 @@
+{
+  "sorting": [
+    "wrong_pass_count",
+    "confuses_best_worst_case",
+    "swaps_vs_comparisons",
+    "confuses_merge_and_quick"
+  ],
+  "graph_traversal": [
+    "queue_stack_mixup",
+    "wrong_visit_order",
+    "assumes_dfs_shortest_path",
+    "ignores_visited_set"
+  ],
+  "gradient_descent": [
+    "wrong_lr_effect",
+    "wrong_gradient_direction",
+    "momentum_misunderstood",
+    "sgd_vs_batch_confused"
+  ],
+  "any": [
+    "other"
+  ]
+}
