@@ -1,4 +1,4 @@
--- Animus CS database schema (PostgreSQL). Schema version 1.2; shared contract version 1.4.
+-- Animus CS database schema (PostgreSQL). Schema version 1.2, shared contract version 1.4.
 -- Apply with:
 --   psql "$DATABASE_URL" -f db/schema.sql
 -- Safe to re-run: every statement uses IF NOT EXISTS. Changes go through pull requests.

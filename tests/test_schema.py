@@ -55,3 +55,21 @@ def test_schema_applies_and_enforces_rules():
         with pytest.raises(CheckViolation):
             c.execute("""INSERT INTO attempts (student_id, question_id, answer, score, max_score, is_correct,
                          feedback, criteria_results, trace_id) VALUES ('s_001','q1','a',11,10,true,'f','[]','t3')""")
+
+
+def test_no_semicolon_inside_a_sql_comment():
+    # PostgresStore.apply_schema splits the file on ";" and executes each piece, so a
+    # semicolon inside a comment cuts the comment in half and the rest is sent to
+    # Postgres as a statement. That is how a docs-only comment broke CI once.
+    for number, line in enumerate(SQL.splitlines(), start=1):
+        if line.lstrip().startswith("--"):
+            assert ";" not in line, f"db/schema.sql line {number} is a comment containing ';'"
+
+
+def test_split_statements_all_start_with_sql():
+    statements = [s.strip() for s in SQL.split(";") if s.strip()]
+    for statement in statements:
+        first = next(line for line in statement.splitlines() if line.strip() and not line.lstrip().startswith("--"))
+        assert first.split()[0].upper() in {
+            "BEGIN", "COMMIT", "CREATE", "ALTER", "INSERT", "DROP", "DO", "COMMENT", "GRANT", "SET",
+        }, f"unexpected statement start: {first[:60]}"
