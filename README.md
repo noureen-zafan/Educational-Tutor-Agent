@@ -116,8 +116,7 @@ Latest recorded run: 98 passed, 2 database tests skipped. See [implementation st
 | Mohamed Atef | MLOps and database | `db/`, `docs/database.md`, `tests/test_schema.py` |
  
 **Shared by the team:** `contracts/`, `docs/api-contracts.md`, `.github/workflows/ci.yml`.
- 
-The table shows areas of responsibility, not commit authorship. The current `quiz_service/` implementation was written by Hana Nasser. The question and grading files under `backend/app/agents/` are local fallbacks and connectors to that service.
+
  
 ## Limitations
  
