@@ -11,7 +11,7 @@ Animus CS is an AI study companion for computer science students. Trained on tut
 | `docs/backend.md` | Mohamed Samir | The FastAPI + LangGraph backend, its adapter contracts and configuration. |
 | `backend/` | Mohamed Samir | API, LangGraph orchestration, agents, stores, tests. |
 | `rag_service/` | Hana Nasser | Course ingestion, TF-IDF/dense/hybrid retrieval, vision, evaluation. |
-| `quiz_service/` | Hana Nasser | LLM question generator and rubric grader, wired through `QUESTION_GENERATOR_BASE_URL` and `GRADER_BASE_URL`. |
+| `quiz_service/` | Noureen Zafan | LLM question generator and rubric grader, wired through `QUESTION_GENERATOR_BASE_URL` and `GRADER_BASE_URL`. |
 | `frontend/` | Reem Gamal | Student UI, course library, visual learning. |
 | `fine_tuning/`, `deploy/`, `docker-compose.full.yml` | Hana Nasser | QLoRA experiments, full stack, monitoring and experiment-tracking scripts. |
 
